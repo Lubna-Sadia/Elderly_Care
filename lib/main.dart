@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:try1/Pages/home_page.dart';
+import 'package:try1/features/home_page.dart';
 import 'package:try1/features/reminder/notification_handler.dart';
 import 'package:try1/database/reminder_data.dart';
 import 'package:try1/features/reminder/reminder_page.dart';
