@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:try1/pages/reminder/add_reminder.dart';
-import 'package:try1/pages/reminder/reminder_data.dart';
-import 'package:try1/pages/reminder/reminder_tile.dart';
+import 'package:try1/features/reminder/add_reminder.dart';
+import 'package:try1/database/reminder_data.dart';
+import 'package:try1/features/reminder/reminder_tile.dart';
 
 class reminder_page extends StatefulWidget {
   @override

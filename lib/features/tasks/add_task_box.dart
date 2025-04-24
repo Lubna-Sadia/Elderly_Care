@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:try1/pages/tasks/buttons.dart';
+import 'package:try1/features/tasks/buttons.dart';
 
 //  ignore: must_be_immutable
 class add_task_box extends StatelessWidget {

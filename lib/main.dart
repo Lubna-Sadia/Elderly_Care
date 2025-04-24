@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:try1/Pages/home_page.dart';
-import 'package:try1/pages/reminder/notification_handler.dart';
-import 'package:try1/pages/reminder/reminder_data.dart';
-import 'package:try1/pages/reminder/reminder_page.dart';
-import 'package:try1/pages/user_data.dart';
-import 'package:try1/pages/tasks/tasks_data.dart';
-import 'package:try1/pages/signup_page.dart';
-import 'package:try1/pages/login_page.dart';
-import 'package:try1/pages/sos/help_page.dart';
-import 'package:try1/pages/menu_page.dart';
-import 'package:try1/pages/tasks/tasks_page.dart';
-import 'package:try1/pages/profile/edit_profile_page.dart';
+import 'package:try1/features/reminder/notification_handler.dart';
+import 'package:try1/database/reminder_data.dart';
+import 'package:try1/features/reminder/reminder_page.dart';
+import 'package:try1/database/user_data.dart';
+import 'package:try1/database/tasks_data.dart';
+import 'package:try1/features/signup_page.dart';
+import 'package:try1/features/login_page.dart';
+import 'package:try1/features/sos/help_page.dart';
+import 'package:try1/features/menu_page.dart';
+import 'package:try1/features/tasks/tasks_page.dart';
+import 'package:try1/features/profile/edit_profile_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized(); // Ensures database loads before app starts

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:try1/pages/profile/buttons.dart';
+import 'package:try1/features/profile/buttons.dart';
 
 //  ignore: must_be_immutable
 class edit_info_box extends StatelessWidget {

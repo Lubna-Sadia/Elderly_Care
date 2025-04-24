@@ -1,15 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:try1/pages/sos/sos_handler.dart';
-import 'package:try1/pages/user_data.dart';
+import 'package:try1/features/profile/edit_info_box.dart';
+import 'package:try1/database/user_data.dart';
 
-class help_page extends StatefulWidget {
-  const help_page({super.key});
+class edit_profile_page extends StatefulWidget {
+  const edit_profile_page({super.key});
 
   @override
-  State<help_page> createState() => _HelpPageState();
+  State<edit_profile_page> createState() => _ProfilePageState();
 }
 
-class _HelpPageState extends State<help_page> {
+class _ProfilePageState extends State<edit_profile_page> {
+  //text controller
+  final _ageController = TextEditingController();
+  final _diseasesController = TextEditingController();
+  final _medsController = TextEditingController();
+  final _addressController = TextEditingController();
+  final _contactsController = TextEditingController();
+
   //get info
   int? id;
   int userId = -1;
@@ -29,7 +36,6 @@ class _HelpPageState extends State<help_page> {
     getData();
   }
 
-  // get data & send sos message
   void getData() async {
     int? fetchedId = await dbHelper.getLastLoggedInUserId();
     if (fetchedId != null) {
@@ -53,28 +59,141 @@ class _HelpPageState extends State<help_page> {
       meds = results[4] ?? '';
       contacts = results[5] ?? '';
     });
+  }
 
-    // Send SOS after data is loaded
-    if (contacts != null && contacts!.trim().isNotEmpty) {
-      String result = await SOSHandler.sendSOS(
-        userName: user_name,
-        contactString: contacts!,
-      );
-
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              result == 'success'
-                  ? 'SOS message sent to emergency contacts.'
-                  : result,
-            ),
-            backgroundColor:
-                result == 'success' ? Colors.green[400] : Colors.red[300],
-          ),
+  // edit age
+  void editAge() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        //pop up for input
+        return edit_info_box(
+          controller: _ageController,
+          hint: "Enter new age",
+          onSave: updateAge,
         );
-      }
+      },
+    );
+  }
+
+  void updateAge() async {
+    if (_ageController.text.isNotEmpty) {
+      await dbHelper.updateUserAge(userId, _ageController.text);
+      _ageController.clear();
+      String? newAge = await dbHelper.getUserAge(userId);
+      setState(() {
+        age = newAge;
+      });
     }
+    Navigator.of(context).pop();
+  }
+
+  // edit address
+  void editAddress() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        //pop up for input
+        return edit_info_box(
+          controller: _addressController,
+          hint: "Enter new adress",
+          onSave: updateAddress,
+        );
+      },
+    );
+  }
+
+  void updateAddress() async {
+    if (_addressController.text.isNotEmpty) {
+      await dbHelper.updateUserAddress(userId, _addressController.text);
+      _addressController.clear();
+      String? newAddress = await dbHelper.getUserAddress(userId);
+      setState(() {
+        address = newAddress;
+      });
+    }
+    Navigator.of(context).pop();
+  }
+
+  // edit diseases
+  void editDiseases() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        //pop up for input
+        return edit_info_box(
+          controller: _diseasesController,
+          hint: "Enter new diseases",
+          onSave: updateDiseases,
+        );
+      },
+    );
+  }
+
+  void updateDiseases() async {
+    if (_diseasesController.text.isNotEmpty) {
+      await dbHelper.updateUserDiseases(userId, _diseasesController.text);
+      _diseasesController.clear();
+      String? newDiseases = await dbHelper.getUserDiseases(userId);
+      setState(() {
+        diseases = newDiseases;
+      });
+    }
+    Navigator.of(context).pop();
+  }
+
+  // edit meds
+  void editMeds() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        //pop up for input
+        return edit_info_box(
+          controller: _medsController,
+          hint: "Enter new medicines",
+          onSave: updateMeds,
+        );
+      },
+    );
+  }
+
+  void updateMeds() async {
+    if (_medsController.text.isNotEmpty) {
+      await dbHelper.updateUserMedicines(userId, _medsController.text);
+      _medsController.clear();
+      String? newMeds = await dbHelper.getUserMedicines(userId);
+      setState(() {
+        meds = newMeds;
+      });
+    }
+    Navigator.of(context).pop();
+  }
+
+  // edit contacts //
+  void editContact() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        //pop up for input
+        return edit_info_box(
+          controller: _contactsController,
+          hint: "Enter new contacts",
+          onSave: updateContact,
+        );
+      },
+    );
+  }
+
+  void updateContact() async {
+    if (_contactsController.text.isNotEmpty) {
+      await dbHelper.updateUserContacts(userId, _contactsController.text);
+      _contactsController.clear();
+      String? newContact = await dbHelper.getUserContacts(userId);
+      setState(() {
+        contacts = newContact;
+      });
+    }
+    Navigator.of(context).pop();
   }
 
   @override
@@ -87,7 +206,7 @@ class _HelpPageState extends State<help_page> {
         foregroundColor: Colors.white,
         centerTitle: true,
         title: const Text(
-          'Emergency Info',
+          'Profile',
           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
         ),
       ),
@@ -97,33 +216,21 @@ class _HelpPageState extends State<help_page> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SizedBox(height: 25),
             //show name
             Padding(
               padding: const EdgeInsets.only(left: 15, right: 15, top: 15),
               child: Container(
-                padding: const EdgeInsets.all(20.0),
+                padding: const EdgeInsets.all(10.0),
                 decoration: BoxDecoration(
-                  color: Colors.deepPurple[200],
+                  color: Colors.deepPurple[100],
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    //show current info
-                    Expanded(
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: Text(
-                          "Name: $user_name",
-                          style: TextStyle(fontSize: 19),
-                        ),
-                      ),
-                    ),
-                  ],
+                child: Center(
+                  child: Text(user_name, style: TextStyle(fontSize: 27)),
                 ),
               ),
             ),
+            SizedBox(height: 25),
 
             //show age //
             Padding(
@@ -146,6 +253,11 @@ class _HelpPageState extends State<help_page> {
                           style: TextStyle(fontSize: 19),
                         ),
                       ),
+                    ),
+                    //edit button (icon)
+                    GestureDetector(
+                      onTap: editAge, //
+                      child: Icon(Icons.edit_outlined, color: Colors.black),
                     ),
                   ],
                 ),
@@ -174,6 +286,11 @@ class _HelpPageState extends State<help_page> {
                         ),
                       ),
                     ),
+                    //edit button (icon)
+                    GestureDetector(
+                      onTap: editAddress,
+                      child: Icon(Icons.edit_outlined, color: Colors.black),
+                    ),
                   ],
                 ),
               ),
@@ -200,6 +317,11 @@ class _HelpPageState extends State<help_page> {
                           style: TextStyle(fontSize: 19),
                         ),
                       ),
+                    ),
+                    //edit button (icon)
+                    GestureDetector(
+                      onTap: editDiseases,
+                      child: Icon(Icons.edit_outlined, color: Colors.black),
                     ),
                   ],
                 ),
@@ -228,6 +350,11 @@ class _HelpPageState extends State<help_page> {
                         ),
                       ),
                     ),
+                    //edit button (icon)
+                    GestureDetector(
+                      onTap: editMeds,
+                      child: Icon(Icons.edit_outlined, color: Colors.black),
+                    ),
                   ],
                 ),
               ),
@@ -255,37 +382,15 @@ class _HelpPageState extends State<help_page> {
                         ),
                       ),
                     ), // //
+                    //edit button (icon)
+                    GestureDetector(
+                      onTap: editContact, //
+                      child: Icon(Icons.edit_outlined, color: Colors.black),
+                    ),
                   ],
                 ),
               ),
             ),
-
-            SizedBox(height: 30),
-
-            // live location button
-            /*Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 25.0),
-              child: GestureDetector(
-                onTap: () {},
-                child: Container(
-                  padding: EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: Colors.deepPurple,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Center(
-                    child: Text(
-                      'Share Location',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),*/
           ],
         ),
       ),

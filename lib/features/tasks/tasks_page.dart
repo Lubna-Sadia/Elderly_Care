@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:try1/pages/tasks/add_task_box.dart';
-import 'package:try1/pages/tasks/task_tile.dart';
-import 'package:try1/pages/tasks/tasks_data.dart';
+import 'package:try1/features/tasks/add_task_box.dart';
+import 'package:try1/features/tasks/task_tile.dart';
+import 'package:try1/database/tasks_data.dart';
 
 class tasks_page extends StatefulWidget {
   const tasks_page({super.key});

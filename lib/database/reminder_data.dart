@@ -1,6 +1,6 @@
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
-import 'package:try1/pages/reminder/notification_handler.dart';
+import 'package:try1/features/reminder/notification_handler.dart';
 
 class ReminderData {
   static final ReminderData instance = ReminderData._init();

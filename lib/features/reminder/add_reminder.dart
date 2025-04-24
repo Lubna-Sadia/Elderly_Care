@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:try1/pages/reminder/notification_handler.dart';
-import 'package:try1/pages/reminder/reminder_data.dart';
+import 'package:try1/features/reminder/notification_handler.dart';
+import 'package:try1/database/reminder_data.dart';
 
 class AddReminderPage extends StatefulWidget {
   @override
