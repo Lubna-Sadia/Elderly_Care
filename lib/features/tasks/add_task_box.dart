@@ -25,6 +25,7 @@ class add_task_box extends StatelessWidget {
           children: [
             //get input
             TextField(
+              textCapitalization: TextCapitalization.sentences,
               controller: controller,
               decoration: InputDecoration(
                 border: OutlineInputBorder(

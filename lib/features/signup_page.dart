@@ -116,6 +116,7 @@ class _SignupPageState extends State<signup_page> {
           child: Column(
             children: [
               SizedBox(height: 10),
+
               // Username text field
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 25.0),
@@ -128,6 +129,7 @@ class _SignupPageState extends State<signup_page> {
                   child: Padding(
                     padding: const EdgeInsets.only(left: 20.0),
                     child: TextField(
+                      textCapitalization: TextCapitalization.words,
                       controller: _nameController,
                       decoration: InputDecoration(
                         border: InputBorder.none,
@@ -151,6 +153,7 @@ class _SignupPageState extends State<signup_page> {
                   child: Padding(
                     padding: const EdgeInsets.only(left: 20.0),
                     child: TextField(
+                      textCapitalization: TextCapitalization.sentences,
                       controller: _ageController,
                       decoration: InputDecoration(
                         border: InputBorder.none,
@@ -174,6 +177,7 @@ class _SignupPageState extends State<signup_page> {
                   child: Padding(
                     padding: const EdgeInsets.only(left: 20.0),
                     child: TextField(
+                      textCapitalization: TextCapitalization.words,
                       controller: _addressController,
                       decoration: InputDecoration(
                         border: InputBorder.none,
@@ -197,6 +201,7 @@ class _SignupPageState extends State<signup_page> {
                   child: Padding(
                     padding: const EdgeInsets.only(left: 20.0),
                     child: TextField(
+                      textCapitalization: TextCapitalization.sentences,
                       controller: _diseasesController,
                       decoration: InputDecoration(
                         border: InputBorder.none,
@@ -220,6 +225,7 @@ class _SignupPageState extends State<signup_page> {
                   child: Padding(
                     padding: const EdgeInsets.only(left: 20.0),
                     child: TextField(
+                      textCapitalization: TextCapitalization.words,
                       controller: _medicinesController,
                       decoration: InputDecoration(
                         border: InputBorder.none,
@@ -243,6 +249,7 @@ class _SignupPageState extends State<signup_page> {
                   child: Padding(
                     padding: const EdgeInsets.only(left: 20.0),
                     child: TextField(
+                      textCapitalization: TextCapitalization.sentences,
                       controller: _contactsController,
                       decoration: InputDecoration(
                         border: InputBorder.none,

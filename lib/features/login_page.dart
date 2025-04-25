@@ -96,6 +96,7 @@ class _LoginPageState extends State<login_page> {
           child: Column(
             children: [
               SizedBox(height: 50),
+
               // Username text field
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 25.0),
@@ -108,6 +109,7 @@ class _LoginPageState extends State<login_page> {
                   child: Padding(
                     padding: const EdgeInsets.only(left: 20.0),
                     child: TextField(
+                      textCapitalization: TextCapitalization.words,
                       controller: _nameController,
                       decoration: InputDecoration(
                         border: InputBorder.none,

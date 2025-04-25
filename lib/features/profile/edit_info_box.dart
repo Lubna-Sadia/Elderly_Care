@@ -3,12 +3,14 @@ import 'package:try1/features/profile/buttons.dart';
 
 //  ignore: must_be_immutable
 class edit_info_box extends StatelessWidget {
+  final int type;
   final TextEditingController controller;
   final VoidCallback onSave;
   final String hint;
 
   const edit_info_box({
     super.key,
+    required this.type,
     required this.controller,
     required this.hint,
     required this.onSave,
@@ -25,6 +27,12 @@ class edit_info_box extends StatelessWidget {
           children: [
             //get input
             TextField(
+              textCapitalization:
+                  type == 1
+                      ? TextCapitalization.words
+                      : type == 2
+                      ? TextCapitalization.sentences
+                      : TextCapitalization.none,
               controller: controller,
               decoration: InputDecoration(
                 border: OutlineInputBorder(

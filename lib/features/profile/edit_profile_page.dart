@@ -68,6 +68,7 @@ class _ProfilePageState extends State<edit_profile_page> {
       builder: (BuildContext context) {
         //pop up for input
         return edit_info_box(
+          type: 2,
           controller: _ageController,
           hint: "Enter new age",
           onSave: updateAge,
@@ -95,6 +96,7 @@ class _ProfilePageState extends State<edit_profile_page> {
       builder: (BuildContext context) {
         //pop up for input
         return edit_info_box(
+          type: 1,
           controller: _addressController,
           hint: "Enter new adress",
           onSave: updateAddress,
@@ -122,6 +124,7 @@ class _ProfilePageState extends State<edit_profile_page> {
       builder: (BuildContext context) {
         //pop up for input
         return edit_info_box(
+          type: 2,
           controller: _diseasesController,
           hint: "Enter new diseases",
           onSave: updateDiseases,
@@ -149,6 +152,7 @@ class _ProfilePageState extends State<edit_profile_page> {
       builder: (BuildContext context) {
         //pop up for input
         return edit_info_box(
+          type: 1,
           controller: _medsController,
           hint: "Enter new medicines",
           onSave: updateMeds,
@@ -176,6 +180,7 @@ class _ProfilePageState extends State<edit_profile_page> {
       builder: (BuildContext context) {
         //pop up for input
         return edit_info_box(
+          type: 2,
           controller: _contactsController,
           hint: "Enter new contacts",
           onSave: updateContact,
